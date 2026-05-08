@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIRTUAL MUSEUM</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allegro:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bamboo: #7a9a52;
+    --bamboo-dark: #4f6b32;
+    --nipa: #c2a06d;
+    --wood: #8b5e3c;
+    --wood-dark: #5c3b23;
+    --cream: #fdf6ec;
+    --earth: #efe3d3;
+    --text-dark: #2e2a26;
+
+    --bg-gradient: linear-gradient(135deg, #63400f 0%, #efe3d3 50%, #d7c3a5 100%);
+}
+
+body {
+    font-family: 'Allegro', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--earth);
+    background-image: 
+    url('test.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+.navbar {
+    background: rgba(139, 94, 60, 0.9) !important;
+    backdrop-filter: blur(8px);
+    border-bottom: 3px solid var(--nipa);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: #f8edca !important;
+}
+
+.nav-link {
+    color: #fdf6ec !important;
+    margin-left: 15px;
+}
+
+.nav-link:hover {
+    color: var(--nipa) !important;
+}
+
+
+#welcomeScreen {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url(welcome.jpg) center/cover no-repeat;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+#mainContent {
+    position: relative;
+    z-index: 1;
+}
+
+#welcomeScreen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+}
+
+#welcomeScreen > div {
+    position: relative;
+    z-index: 2;
+    color: rgb(252, 255, 214);
+}
+
+.welcome-title {
+    font-size: 4rem;
+    font-family: 'Allegro', sans-serif;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.6);
+}
+
+.enter-btn {
+    background: var(--wood);
+    color: white;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    border: none;
+}
+
+.enter-btn:hover {
+    background: var(--wood-dark);
+}
+
+
+.section {
+    padding: 100px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-family: 'Allegro', sans-serif;
+    color: rgb(255, 245, 227);
+}
+
+
+.artifact-card {
+    background: linear-gradient(135deg, rgba(255, 250, 243, 0.8) 0%, rgba(255, 250, 243, 0.3) 100%);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    border: 8px solid var(--nipa);
+    cursor: pointer;
+    transition: 0.3s;
+    backdrop-filter: blur(5px);
+}
+
+.artifact-card:hover {
+    border-color: var(--wood);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    transform: translateY(-5px);
+}
+
+.artifact-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    border: 8px solid var(--nipa);
+    box-shadow: inset 0 0 0 2px var(--wood), 0 5px 15px rgba(0,0,0,0.2);
+}
+
+
+
+
+
+.modal-content {
+    background: var(--cream);
+    border: 2px solid var(--wood);
+}
+
+
+#scrollIndicator {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 6px;
+    height: 80px;
+    background: rgba(0,0,0,0.1);
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+.page-nav .btn {
+    min-width: 130px;
+}
+
+.page-status {
+    color: rgb(255, 250, 229);
+    font-weight: 600;
+}
+
+
+.enter-btn {
+    background: var(--wood);
+    color: white;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    border: none;
+}
+
+.enter-btn:hover {
+    background: var(--wood-dark);
+}
+
+.btn-success {
+    background-color: var(--wood) !important;
+    border-color: var(--wood) !important;
+}
+
+.btn-success:hover {
+    background-color: var(--wood-dark) !important;
+}
+
+.btn-outline-secondary {
+    background-color: var(--wood) !important;
+    border-color: var(--wood) !important;
+    color: white !important;
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--wood-dark) !important;
+    border-color: var(--wood-dark) !important;
+    color: white !important;
+}
+
+.exit-content {
+    background: rgba(255, 250, 243, 0.95);
+    border: 8px solid var(--nipa);
+    border-radius: 20px;
+    padding: 3rem;
+    max-width: 700px;
+    margin: 0 auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.exit-title {
+    font-family: 'Allegro', sans-serif;
+    color: var(--wood-dark);
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.exit-description {
+    color: var(--text-dark);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.exit-button {
+    background: var(--wood);
+    color: white;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 1rem;
+}
+
+.exit-button:hover {
+    background: var(--wood-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.copyright {
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--nipa);
+}
+</style>
+</head>
+
+<body>
+
+<div id="scrollIndicator"></div>
+
+<!-- Welcome -->
+<div id="welcomeScreen" class="text-center">
+    <div>
+        <h1 class="welcome-title">VIRTUAL MUSEUM</h1>
+        <p class="mb-4">A ilocano Heritage Experience</p>
+        <button class="enter-btn" onclick="enterMuseum()">Enter Museum</button>
+    </div>
+</div>
+
+<!-- Main -->
+<div id="mainContent" style="display:none;">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">ILOCANO VIRTUAL MUSEUM</a>
+
+    
+    </div>
+  </div>
+</nav>
+
+
+<div id="page1" class="page active">
+<section id="artifacts" class="section mt-5 pt-5">
+<div class="container">
+<h2 class="section-title">VISUAL ARTS</h2>
+
+<div class="row g-4">
+<div class="col-md-4">
+<div class="artifact-card" onclick="showInfo('Artist: Angelie Maranan Banaag\n\nDescription: This breathtaking painting brought to life with mosaics. These are hand-cut mosaics, so as to show all details and not to sacrifice the beauty in every detail of this painting.')">
+<img src="self.jpg" class="artifact-image">
+<h4>Self Love</h4>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="artifact-card" onclick="showInfo('Artist: Mark Lesther Macapulay\n\nDescription: The painting shows a man crafting a burnay, a traditional Ilocano earthen jar. He leans over the spinning wheel, his hands carefully shaping the thick clay as it rises into a sturdy, rounded form. His posture and focused expression highlight the precision and experience needed to create such a vessel.')">
+<img src="clay.jpg" class="artifact-image">
+<h4>Ag buburnay</h4>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="artifact-card" onclick='showInfo("Artist: Gabriel Pingol\n\nDescription: Gabriel painting tell a story that conveys the significance of honoring the llocano people identity and struggles in a multicultural society.")'>
+<img src="trav.jpg" class="artifact-image">
+<h4> Gapas</h4>
+</div>
+</div>
+</div>
+</div>
+
+
+</section>
+<div class="page-nav container">
+  <button class="btn btn-outline-secondary" onclick="changePage(-1)">Back</button>
+  <div class="page-status">Page 1 of 4</div>
+  <button class="btn btn-success" onclick="changePage(1)">Next</button>
+</div>
+</div>
+
+<!-- Paintings -->
+<div id="page2" class="page">
+<section id="paintings" class="section">
+<div class="container">
+<h2 class="section-title">VISUAL ARTS</h2>
+
+<div class="row g-4">
+<div class="col-md-4">
+<div class="artifact-card" onclick="showInfo('Artist: Gabriel Pingo\n\n Description: A contemporary painting showing a quiet merchant traveling to sell goods. It reflects llocano life, culture, and struggles, using simple subjects but detailed storytelling to express identity and history.')">
+<img src="tryko.jpg" class="artifact-image">
+<h4>The Traveling Merchant</h4>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="artifact-card" onclick="showInfo('Artist: Joey Agbayani \n\n Description: Details a famous street in the town of Vigan, llocos, Sur, Phillipines. Agbayani approach to form, shape, and detail create an amazing painting that focuses on the culture and architecture of the town.  The subtle detail of harmony in the sky adds the perfect element in this work. ')">
+<img src="CAL.jpg" class="artifact-image">
+<h4>Calle Crisologo at Dusk</h4>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="artifact-card" onclick="showInfo('Artist: Ricarte Puruganan \n\nDescription: A painting that depicts a traditional Ilocano ceremony, showing people gathered in a solemn, spiritual moment. Using simple forms and earthy tones, it highlights rural life, community participation, and the enduring presence of indigenous beliefs. ')">
+<img src="iloco.jpg" class="artifact-image">
+<h4>llocano Ritual</h4>
+</div>
+
+</div>
+</div>
+
+</section>
+<div class="page-nav container">
+  <button class="btn btn-outline-secondary" onclick="changePage(-1)">Back</button>
+  <div class="page-status">Page 2 of 4</div>
+  <button class="btn btn-success" onclick="changePage(1)">Next</button>
+</div>
+</div>
+
+<!-- Sculptures -->
+<div id="page3" class="page">
+<section id="sculptures" class="section mt-5 pt-5">
+<div class="container">
+<h2 class="section-title">VISUAL ARTS</h2>
+
+<div class="row g-4">
+<div class="col-md-6">
+<div class="artifact-card" onclick="showInfo('Artist: Renato Ong \n\nDescription: A large sculpture located in Laoag City that shows the 15 Sakadas (early llocano migrants to Hawaii). It represents the bravery, sacrifice, and success of llocanos working abroad. The figures are made to look heroic and realistic, showing pride in llocano identity.')"> 
+<img src="him.jpg" class="artifact-image">
+<h4>llocano Migrant's Monument</h4>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="artifact-card" onclick="showInfo('Artist: Gerry Leonardo \n\n Description: A sculpture inspired by the famous Filipino film Himala. It shows the character Elsa and was placed in the same sand dunes where the movie was filmed. The artwork represents faith, belief, and Filipino culture.')">
+<img src="hay.jpg" class="artifact-image">
+<h4>Himala Sculpture </h4>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="page-nav container">
+  <button class="btn btn-outline-secondary" onclick="changePage(-1)">Back</button>
+  <div class="page-status">Page 3 of 4</div>
+  <button class="btn btn-success" onclick="changePage(1)">Next</button>
+</div>
+</div>
+
+<!-- Exit/About Page -->
+<div id="page4" class="page">
+<section id="about" class="section mt-5 pt-5">
+<div class="container">
+<div class="exit-content">
+<h2 class="exit-title">About This Website</h2>
+<p class="exit-description" style="font-style: italic; color: var(--wood); margin-top: 1.5rem;">
+This website highlights the rich artistry of Ilocano paintings, serving as a digital gallery for the culture, history, and creativity of the Ilocos region.
+</p>
+<p class="exit-description" style="font-style: italic; color: var(--wood); margin-top: 1.5rem;">
+Thank you for visiting our Virtual Museum. We hope you enjoyed exploring the beautiful artworks and learning about the rich heritage of Ilocano culture!
+</p>
+<button class="exit-button" onclick="exitMuseum()">Exit Museum</button>
+<div class="copyright">
+<p>&copy; 2026 Ilocano Virtual Museum. All Rights Reserved.</p>
+</div>
+</div>
+</div>
+</section>
+<div class="page-nav container">
+  <button class="btn btn-outline-secondary" onclick="changePage(-1)">Back</button>
+  <div class="page-status">Page 4 of 4</div>
+  <button class="btn btn-success" onclick="changePage(1)" style="visibility:hidden;">Next</button>
+</div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="infoModal">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content text-center p-4">
+<h5 class="mb-3">Info</h5>
+<p id="modalText"></p>
+<button class="btn btn-success" data-bs-dismiss="modal">Close</button>
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function enterMuseum(){
+document.getElementById("welcomeScreen").style.display="none";
+document.getElementById("mainContent").style.display="block";
+}
+
+function exitMuseum(){
+document.getElementById("welcomeScreen").style.display="flex";
+document.getElementById("mainContent").style.display="none";
+showPage(1);
+}
+
+function showInfo(text){
+document.getElementById("modalText").innerText=text;
+new bootstrap.Modal(document.getElementById('infoModal')).show();
+}
+
+function showPage(pageNumber){
+  const pages = document.querySelectorAll('.page');
+  const totalPages = pages.length;
+  const target = Math.min(Math.max(pageNumber, 1), totalPages);
+  pages.forEach((page, index)=>{
+    page.classList.toggle('active', index === target - 1);
+  });
+  updatePageStatus();
+}
+
+function changePage(direction){
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const currentIndex = pages.findIndex(page=>page.classList.contains('active'));
+  const nextIndex = Math.min(Math.max(currentIndex + direction, 0), pages.length - 1);
+  showPage(nextIndex + 1);
+}
+
+function updatePageStatus(){
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const currentIndex = pages.findIndex(page=>page.classList.contains('active'));
+  document.querySelectorAll('.page-status').forEach(status=>{
+    status.textContent = `Page ${currentIndex + 1} of ${pages.length}`;
+  });
+}
+
+function showInfo(text){
+  document.getElementById("modalText").innerText=text;
+  new bootstrap.Modal(document.getElementById('infoModal')).show();
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+  anchor.addEventListener('click',function(e){
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+  });
+});
+
+document.addEventListener('DOMContentLoaded',()=>{
+  showPage(1);
+  updatePageStatus();
+});
+
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement.scrollTop;
+  const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  const p=(s/h)*100;
+  document.getElementById("scrollIndicator").style.background=
+  `linear-gradient(to bottom,#7a9a52 ${p}%,rgba(0,0,0,0.1) ${p}%)`;
+});
+</script>
+
+</body>
+</html>
